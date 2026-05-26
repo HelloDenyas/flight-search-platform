@@ -4,13 +4,13 @@ import type { AuthSession } from "@/features/auth/types";
 import {
   loginWithMockUser,
   registerMockUser,
+  type SessionAuthUser,
 } from "@/services/auth/auth-service";
-import type { User } from "@/types";
 
 export type AuthStoreState = AuthSession & {
   isLoading: boolean;
   error: string | null;
-  sessionUsers: User[];
+  sessionUsers: SessionAuthUser[];
   clearError: () => void;
   login: (email: string, password: string) => Promise<void>;
   register: (
@@ -32,11 +32,8 @@ export const useAuthStore = create<AuthStoreState>((set, get) => ({
     set({ isLoading: true, error: null });
 
     try {
-      const user = await loginWithMockUser(
-        email,
-        password,
-        get().sessionUsers,
-      );
+      const { sessionUsers } = get();
+      const user = await loginWithMockUser(email, password, sessionUsers);
 
       set({
         user,
@@ -66,7 +63,11 @@ export const useAuthStore = create<AuthStoreState>((set, get) => ({
       );
 
       set((state) => ({
-        user,
+        user: {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+        },
         isAuthenticated: true,
         isLoading: false,
         error: null,

@@ -31,7 +31,7 @@ export function FlightResults({
   if (isLoading) {
     return (
       <section
-        className="rounded-lg border border-slate-200 bg-white p-6 text-sm text-slate-600 shadow-sm"
+        className="rounded-lg border border-blue-100 bg-blue-50 p-6 text-sm font-medium text-blue-800 shadow-sm ring-1 ring-blue-100"
         aria-live="polite"
       >
         Searching flights...
@@ -42,7 +42,7 @@ export function FlightResults({
   if (error) {
     return (
       <section
-        className="rounded-lg border border-red-200 bg-red-50 p-6 text-sm text-red-700"
+        className="rounded-lg border border-red-200 bg-red-50 p-6 text-sm font-medium text-red-700 shadow-sm ring-1 ring-red-100"
         aria-live="polite"
       >
         {error}
@@ -53,7 +53,7 @@ export function FlightResults({
   if (!hasSearched) {
     return (
       <section
-        className="rounded-lg border border-slate-200 bg-white p-6 text-sm text-slate-600 shadow-sm"
+        className="rounded-lg border border-dashed border-slate-300 bg-white p-6 text-sm font-medium text-slate-600 shadow-sm ring-1 ring-slate-100"
         aria-live="polite"
       >
         Enter a route and date to see matching flights.
@@ -64,7 +64,7 @@ export function FlightResults({
   if (flights.length === 0) {
     return (
       <section
-        className="rounded-lg border border-slate-200 bg-white p-6 text-sm text-slate-600 shadow-sm"
+        className="rounded-lg border border-dashed border-slate-300 bg-white p-6 text-sm font-medium text-slate-600 shadow-sm ring-1 ring-slate-100"
         aria-live="polite"
       >
         No flights found.
@@ -74,11 +74,11 @@ export function FlightResults({
 
   return (
     <section className="flex flex-col gap-3" aria-live="polite">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex items-center justify-between gap-4 rounded-lg bg-white px-4 py-3 shadow-sm ring-1 ring-slate-200">
         <h2 className="text-lg font-semibold text-slate-950">
           Flight results
         </h2>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm font-medium text-slate-600">
           {flights.length} {flights.length === 1 ? "flight" : "flights"} found
         </p>
       </div>

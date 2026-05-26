@@ -27,25 +27,25 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-950 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-slate-100 px-4 py-6 text-slate-950 sm:px-6 lg:px-8">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
-        <section className="flex flex-col gap-3">
-          <p className="text-sm font-medium text-blue-700">
+        <section className="rounded-lg border border-white/80 bg-white/90 p-5 shadow-sm ring-1 ring-slate-200/70 backdrop-blur">
+          <p className="text-sm font-semibold uppercase tracking-wide text-blue-700">
             Flight search platform
           </p>
-          <h1 className="text-3xl font-semibold tracking-normal text-slate-950">
+          <h1 className="mt-2 text-3xl font-semibold tracking-normal text-slate-950 sm:text-4xl">
             Search flights
           </h1>
         </section>
 
-        <section className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+        <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm ring-1 ring-slate-100">
           {isAuthenticated && user ? (
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <p className="text-sm font-medium text-slate-600">
+              <div className="rounded-lg bg-slate-50 px-4 py-3 ring-1 ring-slate-200">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   Signed in as
                 </p>
-                <p className="text-base font-semibold text-slate-950">
+                <p className="mt-1 text-base font-semibold text-slate-950">
                   {user.name}
                 </p>
                 <p className="text-sm text-slate-600">{user.email}</p>
@@ -59,8 +59,8 @@ export default function Home() {
               </button>
             </div>
           ) : (
-            <div className="grid gap-4 md:grid-cols-[220px_1fr]">
-              <div className="flex flex-col gap-3">
+            <div className="grid gap-5 md:grid-cols-[240px_1fr]">
+              <div className="flex flex-col gap-3 rounded-lg bg-slate-50 p-4 ring-1 ring-slate-200">
                 <h2 className="text-lg font-semibold text-slate-950">
                   Account
                 </h2>

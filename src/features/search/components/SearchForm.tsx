@@ -34,11 +34,11 @@ export function SearchForm({ search, onSearchComplete }: SearchFormProps) {
 
   return (
     <form
-      className="grid gap-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm md:grid-cols-6"
+      className="grid gap-4 rounded-lg border border-slate-200 bg-white p-5 shadow-sm ring-1 ring-slate-100 md:grid-cols-6"
       onSubmit={handleSubmit}
     >
       <label className="flex flex-col gap-2 md:col-span-1" htmlFor="origin">
-        <span className="text-sm font-medium text-gray-900">From</span>
+        <span className="text-sm font-semibold text-slate-900">From</span>
         <input
           id="origin"
           className="h-11 rounded-md border border-gray-300 px-3 text-sm uppercase text-gray-900 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
@@ -53,7 +53,7 @@ export function SearchForm({ search, onSearchComplete }: SearchFormProps) {
         className="flex flex-col gap-2 md:col-span-1"
         htmlFor="destination"
       >
-        <span className="text-sm font-medium text-gray-900">To</span>
+        <span className="text-sm font-semibold text-slate-900">To</span>
         <input
           id="destination"
           className="h-11 rounded-md border border-gray-300 px-3 text-sm uppercase text-gray-900 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"

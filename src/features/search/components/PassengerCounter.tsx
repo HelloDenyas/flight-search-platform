@@ -18,8 +18,8 @@ export function PassengerCounter({
 
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-sm font-medium text-gray-900">Passengers</span>
-      <div className="flex h-11 items-center rounded-md border border-gray-300 bg-white">
+      <span className="text-sm font-semibold text-slate-900">Passengers</span>
+      <div className="flex h-11 items-center overflow-hidden rounded-md border border-slate-300 bg-white shadow-sm">
         <button
           type="button"
           className="h-full w-11 text-lg font-medium text-gray-700 disabled:cursor-not-allowed disabled:text-gray-300"
@@ -29,7 +29,7 @@ export function PassengerCounter({
         >
           -
         </button>
-        <span className="min-w-10 text-center text-sm font-medium text-gray-900">
+        <span className="min-w-10 text-center text-sm font-semibold text-slate-950">
           {value}
         </span>
         <button

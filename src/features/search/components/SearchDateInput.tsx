@@ -19,7 +19,7 @@ export function SearchDateInput({
 }: SearchDateInputProps) {
   return (
     <label className="flex flex-col gap-2" htmlFor={id}>
-      <span className="text-sm font-medium text-gray-900">{label}</span>
+      <span className="text-sm font-semibold text-slate-900">{label}</span>
       <input
         id={id}
         type="date"

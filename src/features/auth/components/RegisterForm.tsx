@@ -45,7 +45,7 @@ export function RegisterForm({ onSuccess }: RegisterFormProps) {
 
   return (
     <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
-      <label className="flex flex-col gap-1 text-sm text-slate-600">
+      <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-700">
         Name
         <input
           className="h-10 rounded-md border border-slate-300 px-3 text-sm text-slate-950 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
@@ -58,7 +58,7 @@ export function RegisterForm({ onSuccess }: RegisterFormProps) {
         />
       </label>
 
-      <label className="flex flex-col gap-1 text-sm text-slate-600">
+      <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-700">
         Email
         <input
           type="email"
@@ -72,7 +72,7 @@ export function RegisterForm({ onSuccess }: RegisterFormProps) {
         />
       </label>
 
-      <label className="flex flex-col gap-1 text-sm text-slate-600">
+      <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-700">
         Password
         <input
           type="password"
@@ -86,7 +86,7 @@ export function RegisterForm({ onSuccess }: RegisterFormProps) {
         />
       </label>
 
-      <label className="flex flex-col gap-1 text-sm text-slate-600">
+      <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-700">
         Confirm password
         <input
           type="password"

@@ -29,7 +29,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
 
   return (
     <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
-      <label className="flex flex-col gap-1 text-sm text-slate-600">
+      <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-700">
         Email
         <input
           type="email"
@@ -43,7 +43,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
         />
       </label>
 
-      <label className="flex flex-col gap-1 text-sm text-slate-600">
+      <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-700">
         Password
         <input
           type="password"
@@ -55,6 +55,9 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
             setPassword(event.target.value);
           }}
         />
+        <span className="text-xs font-normal text-slate-500">
+          Demo: use password as your password
+        </span>
       </label>
 
       {error && !isAuthenticated ? (
