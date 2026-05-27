@@ -1,5 +1,8 @@
 "use client";
 
+import { useUser } from "@clerk/nextjs";
+import { useEffect } from "react";
+
 import { FlightCard } from "@/features/flights/components/FlightCard";
 import { useSavedFlightsStore } from "@/store/saved-flights-store";
 import type { Flight } from "@/types";
@@ -11,25 +14,61 @@ export type SavedFlightsListProps = {
 export function SavedFlightsList({
   title = "Saved flights",
 }: SavedFlightsListProps) {
+  const { isLoaded, user } = useUser();
   const savedFlights = useSavedFlightsStore((state) => state.savedFlights);
+  const userId = useSavedFlightsStore((state) => state.userId);
+  const clearSavedFlights = useSavedFlightsStore(
+    (state) => state.clearSavedFlights,
+  );
+  const fetchSavedFlights = useSavedFlightsStore(
+    (state) => state.fetchSavedFlights,
+  );
+  const setUserId = useSavedFlightsStore((state) => state.setUserId);
   const unsaveFlight = useSavedFlightsStore((state) => state.unsaveFlight);
+
+  useEffect(() => {
+    if (!isLoaded) {
+      return;
+    }
+
+    const nextUserId = user?.id ?? null;
+
+    if (!nextUserId) {
+      clearSavedFlights();
+      return;
+    }
+
+    if (userId !== nextUserId) {
+      clearSavedFlights();
+    }
+
+    setUserId(nextUserId);
+    void fetchSavedFlights(nextUserId);
+  }, [
+    clearSavedFlights,
+    fetchSavedFlights,
+    isLoaded,
+    setUserId,
+    user?.id,
+    userId,
+  ]);
 
   const handleToggleSaved = (flight: Flight) => {
     unsaveFlight(flight.id);
   };
 
   return (
-    <section className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-slate-50 p-5 shadow-sm ring-1 ring-slate-100">
+    <section className="flex flex-col gap-3 rounded-lg border border-white/25 bg-white/15 p-5 shadow-xl shadow-purple-950/40 backdrop-blur-md">
       <div className="flex items-center justify-between gap-4">
-        <h2 className="text-lg font-semibold text-slate-950">{title}</h2>
-        <p className="text-sm font-medium text-slate-600">
+        <h2 className="text-lg font-semibold text-white">{title}</h2>
+        <p className="text-sm font-medium text-purple-200">
           {savedFlights.length}{" "}
           {savedFlights.length === 1 ? "flight" : "flights"} saved
         </p>
       </div>
 
       {savedFlights.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-slate-300 bg-white p-6 text-sm font-medium text-slate-600 shadow-sm">
+        <div className="rounded-lg border border-dashed border-purple-300/50 bg-white/10 p-6 text-sm font-medium text-purple-100 shadow-sm">
           Saved flights will appear here.
         </div>
       ) : (

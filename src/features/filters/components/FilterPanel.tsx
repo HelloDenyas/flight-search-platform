@@ -30,12 +30,12 @@ export function FilterPanel({ disabled = false }: FilterPanelProps) {
   } = useFiltersStore();
 
   return (
-    <aside className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm ring-1 ring-slate-100">
+    <aside className="rounded-lg border border-white/25 bg-white/15 p-5 shadow-xl shadow-purple-950/40 backdrop-blur-md">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-base font-semibold text-slate-950">Filters</h2>
+        <h2 className="text-base font-semibold text-white">Filters</h2>
         <button
           type="button"
-          className="text-sm font-medium text-blue-700 disabled:cursor-not-allowed disabled:text-slate-400"
+          className="rounded-md border border-purple-300/30 bg-white/5 px-3 py-1.5 text-sm font-medium text-purple-100 transition hover:border-violet-300/60 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
           disabled={disabled}
           onClick={resetFilters}
         >
@@ -44,17 +44,17 @@ export function FilterPanel({ disabled = false }: FilterPanelProps) {
       </div>
 
       <div className="mt-5 grid gap-4 md:grid-cols-4">
-        <fieldset className="flex flex-col gap-3 rounded-lg bg-slate-50 p-3 ring-1 ring-slate-200" disabled={disabled}>
-          <legend className="px-1 text-sm font-semibold text-slate-900">
+        <fieldset className="flex flex-col gap-3 rounded-lg border border-white/15 bg-white/10 p-3 disabled:opacity-55" disabled={disabled}>
+          <legend className="px-1 text-sm font-semibold text-white">
             Price
           </legend>
           <div className="grid grid-cols-2 gap-2">
-            <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-700">
+            <label className="flex flex-col gap-1.5 text-sm font-medium text-purple-100">
               Min
               <input
                 type="number"
                 min="0"
-                className="h-10 rounded-md border border-slate-300 px-3 text-sm text-slate-950 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-100"
+                className="h-10 rounded-md border border-violet-200/30 bg-purple-950/60 px-3 text-sm text-white shadow-inner shadow-purple-950/30 outline-none transition focus:border-violet-200 focus:ring-2 focus:ring-violet-400/40 disabled:bg-purple-950/30"
                 value={filters.priceRange.min}
                 onChange={(event) =>
                   setPriceRange({
@@ -64,12 +64,12 @@ export function FilterPanel({ disabled = false }: FilterPanelProps) {
                 }
               />
             </label>
-            <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-700">
+            <label className="flex flex-col gap-1.5 text-sm font-medium text-purple-100">
               Max
               <input
                 type="number"
                 min="0"
-                className="h-10 rounded-md border border-slate-300 px-3 text-sm text-slate-950 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-100"
+                className="h-10 rounded-md border border-violet-200/30 bg-purple-950/60 px-3 text-sm text-white shadow-inner shadow-purple-950/30 outline-none transition focus:border-violet-200 focus:ring-2 focus:ring-violet-400/40 disabled:bg-purple-950/30"
                 value={filters.priceRange.max}
                 onChange={(event) =>
                   setPriceRange({
@@ -82,19 +82,19 @@ export function FilterPanel({ disabled = false }: FilterPanelProps) {
           </div>
         </fieldset>
 
-        <fieldset className="flex flex-col gap-3 rounded-lg bg-slate-50 p-3 ring-1 ring-slate-200" disabled={disabled}>
-          <legend className="px-1 text-sm font-semibold text-slate-900">
+        <fieldset className="flex flex-col gap-3 rounded-lg border border-white/15 bg-white/10 p-3 disabled:opacity-55" disabled={disabled}>
+          <legend className="px-1 text-sm font-semibold text-white">
             Airlines
           </legend>
           <div className="flex flex-col gap-2.5">
             {airlineOptions.map((airline) => (
               <label
-                className="flex items-center gap-2 text-sm font-medium text-slate-700"
+                className="flex items-center gap-2 text-sm font-medium text-purple-100"
                 key={airline}
               >
                 <input
                   type="checkbox"
-                  className="h-4 w-4 rounded border-slate-300"
+                  className="h-4 w-4 rounded border-violet-200/50 bg-purple-950/60 accent-violet-400"
                   checked={filters.airlines.includes(airline)}
                   onChange={() => toggleAirline(airline)}
                 />
@@ -104,19 +104,19 @@ export function FilterPanel({ disabled = false }: FilterPanelProps) {
           </div>
         </fieldset>
 
-        <fieldset className="flex flex-col gap-3 rounded-lg bg-slate-50 p-3 ring-1 ring-slate-200" disabled={disabled}>
-          <legend className="px-1 text-sm font-semibold text-slate-900">
+        <fieldset className="flex flex-col gap-3 rounded-lg border border-white/15 bg-white/10 p-3 disabled:opacity-55" disabled={disabled}>
+          <legend className="px-1 text-sm font-semibold text-white">
             Stops
           </legend>
           <div className="flex flex-col gap-2.5">
             {stopOptions.map((option) => (
               <label
-                className="flex items-center gap-2 text-sm font-medium text-slate-700"
+                className="flex items-center gap-2 text-sm font-medium text-purple-100"
                 key={option.value}
               >
                 <input
                   type="checkbox"
-                  className="h-4 w-4 rounded border-slate-300"
+                  className="h-4 w-4 rounded border-violet-200/50 bg-purple-950/60 accent-violet-400"
                   checked={filters.stops.includes(option.value)}
                   onChange={() => toggleStops(option.value)}
                 />
@@ -126,16 +126,16 @@ export function FilterPanel({ disabled = false }: FilterPanelProps) {
           </div>
         </fieldset>
 
-        <fieldset className="flex flex-col gap-3 rounded-lg bg-slate-50 p-3 ring-1 ring-slate-200" disabled={disabled}>
-          <legend className="px-1 text-sm font-semibold text-slate-900">
+        <fieldset className="flex flex-col gap-3 rounded-lg border border-white/15 bg-white/10 p-3 disabled:opacity-55" disabled={disabled}>
+          <legend className="px-1 text-sm font-semibold text-white">
             Duration
           </legend>
-          <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-700">
+          <label className="flex flex-col gap-1.5 text-sm font-medium text-purple-100">
             Max minutes
             <input
               type="number"
               min="0"
-              className="h-10 rounded-md border border-slate-300 px-3 text-sm text-slate-950 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-100"
+              className="h-10 rounded-md border border-violet-200/30 bg-purple-950/60 px-3 text-sm text-white shadow-inner shadow-purple-950/30 outline-none transition focus:border-violet-200 focus:ring-2 focus:ring-violet-400/40 disabled:bg-purple-950/30"
               value={filters.maxDurationMinutes ?? ""}
               onChange={(event) =>
                 setMaxDurationMinutes(

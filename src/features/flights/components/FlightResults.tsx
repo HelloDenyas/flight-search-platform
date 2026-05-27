@@ -15,9 +15,7 @@ export function FlightResults({
   error,
   hasSearched,
 }: FlightResultsProps) {
-  const saveFlight = useSavedFlightsStore((state) => state.saveFlight);
-  const unsaveFlight = useSavedFlightsStore((state) => state.unsaveFlight);
-  const isFlightSaved = useSavedFlightsStore((state) => state.isFlightSaved);
+  const { saveFlight, unsaveFlight, isFlightSaved } = useSavedFlightsStore();
 
   const handleToggleSaved = (flight: Flight) => {
     if (isFlightSaved(flight.id)) {
@@ -31,7 +29,7 @@ export function FlightResults({
   if (isLoading) {
     return (
       <section
-        className="rounded-lg border border-blue-100 bg-blue-50 p-6 text-sm font-medium text-blue-800 shadow-sm ring-1 ring-blue-100"
+        className="rounded-lg border border-violet-300/35 bg-violet-400/15 p-6 text-sm font-medium text-violet-100 shadow-xl shadow-purple-950/40 backdrop-blur-md"
         aria-live="polite"
       >
         Searching flights...
@@ -42,7 +40,7 @@ export function FlightResults({
   if (error) {
     return (
       <section
-        className="rounded-lg border border-red-200 bg-red-50 p-6 text-sm font-medium text-red-700 shadow-sm ring-1 ring-red-100"
+        className="rounded-lg border border-red-300/35 bg-red-500/15 p-6 text-sm font-medium text-red-100 shadow-xl shadow-purple-950/40 backdrop-blur-md"
         aria-live="polite"
       >
         {error}
@@ -53,7 +51,7 @@ export function FlightResults({
   if (!hasSearched) {
     return (
       <section
-        className="rounded-lg border border-dashed border-slate-300 bg-white p-6 text-sm font-medium text-slate-600 shadow-sm ring-1 ring-slate-100"
+        className="rounded-lg border border-dashed border-purple-300/50 bg-white/10 p-6 text-sm font-medium text-purple-100 shadow-xl shadow-purple-950/40 backdrop-blur-md"
         aria-live="polite"
       >
         Enter a route and date to see matching flights.
@@ -64,7 +62,7 @@ export function FlightResults({
   if (flights.length === 0) {
     return (
       <section
-        className="rounded-lg border border-dashed border-slate-300 bg-white p-6 text-sm font-medium text-slate-600 shadow-sm ring-1 ring-slate-100"
+        className="rounded-lg border border-dashed border-purple-300/50 bg-white/10 p-6 text-sm font-medium text-purple-100 shadow-xl shadow-purple-950/40 backdrop-blur-md"
         aria-live="polite"
       >
         No flights found.
@@ -74,11 +72,11 @@ export function FlightResults({
 
   return (
     <section className="flex flex-col gap-3" aria-live="polite">
-      <div className="flex items-center justify-between gap-4 rounded-lg bg-white px-4 py-3 shadow-sm ring-1 ring-slate-200">
-        <h2 className="text-lg font-semibold text-slate-950">
+      <div className="flex items-center justify-between gap-4 rounded-lg border border-white/25 bg-white/15 px-4 py-3 shadow-xl shadow-purple-950/40 backdrop-blur-md">
+        <h2 className="text-lg font-semibold text-white">
           Flight results
         </h2>
-        <p className="text-sm font-medium text-slate-600">
+        <p className="text-sm font-medium text-purple-200">
           {flights.length} {flights.length === 1 ? "flight" : "flights"} found
         </p>
       </div>
