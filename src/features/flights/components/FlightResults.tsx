@@ -7,6 +7,8 @@ export type FlightResultsProps = {
   isLoading: boolean;
   error: string | null;
   hasSearched: boolean;
+  isAnywhereMode?: boolean;
+  anywhereOriginCityName?: string | null;
 };
 
 export function FlightResults({
@@ -14,6 +16,8 @@ export function FlightResults({
   isLoading,
   error,
   hasSearched,
+  isAnywhereMode = false,
+  anywhereOriginCityName,
 }: FlightResultsProps) {
   const { saveFlight, unsaveFlight, isFlightSaved } = useSavedFlightsStore();
 
@@ -32,7 +36,7 @@ export function FlightResults({
         className="rounded-lg border border-violet-300/35 bg-violet-400/15 p-6 text-sm font-medium text-violet-100 shadow-xl shadow-purple-950/40 backdrop-blur-md"
         aria-live="polite"
       >
-        Searching flights...
+        {isAnywhereMode ? "Finding cheapest flights..." : "Searching flights..."}
       </section>
     );
   }
@@ -73,9 +77,18 @@ export function FlightResults({
   return (
     <section className="flex flex-col gap-3" aria-live="polite">
       <div className="flex items-center justify-between gap-4 rounded-lg border border-white/25 bg-white/15 px-4 py-3 shadow-xl shadow-purple-950/40 backdrop-blur-md">
-        <h2 className="text-lg font-semibold text-white">
-          Flight results
-        </h2>
+        <div>
+          <h2 className="text-lg font-semibold text-white">
+            {isAnywhereMode
+              ? `Cheapest flights from ${anywhereOriginCityName ?? "your origin"}`
+              : "Flight results"}
+          </h2>
+          {isAnywhereMode ? (
+            <p className="text-sm font-medium text-purple-200">
+              Sorted by lowest price
+            </p>
+          ) : null}
+        </div>
         <p className="text-sm font-medium text-purple-200">
           {flights.length} {flights.length === 1 ? "flight" : "flights"} found
         </p>

@@ -93,7 +93,9 @@ export const useSavedFlightsStore = create<SavedFlightsStoreState>()(
         });
 
         if (userId) {
-          void persistSavedFlight(userId, flight);
+          void persistSavedFlight(userId, flight).catch((error: unknown) => {
+            console.error("[saved-flights store] Save failed", error);
+          });
         }
       },
       unsaveFlight: (flightId) => {
@@ -106,7 +108,9 @@ export const useSavedFlightsStore = create<SavedFlightsStoreState>()(
         }));
 
         if (userId) {
-          void deleteSavedFlight(userId, flightId);
+          void deleteSavedFlight(userId, flightId).catch((error: unknown) => {
+            console.error("[saved-flights store] Delete failed", error);
+          });
         }
       },
       isFlightSaved: (flightId) =>

@@ -6,4 +6,5 @@ export type FlightFilters = {
   airlines: string[];
   stops: number[];
   maxDurationMinutes: number | null;
+  sortBy: "price" | "duration" | "departure";
 };

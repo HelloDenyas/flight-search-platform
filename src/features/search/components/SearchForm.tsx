@@ -2,16 +2,24 @@
 
 import type { FormEvent } from "react";
 
+import { AirportInput } from "@/features/search/components/AirportInput";
 import { PassengerCounter } from "@/features/search/components/PassengerCounter";
 import { SearchDateInput } from "@/features/search/components/SearchDateInput";
+import type { UseAnywhereSearchReturn } from "@/features/search/hooks/useAnywhereSearch";
 import type { UseSearchReturn } from "@/features/search/hooks/useSearch";
+import { getCityNameForIataCode } from "@/lib/popular-destinations";
 
 export type SearchFormProps = {
   search: UseSearchReturn;
+  anywhereSearch: UseAnywhereSearchReturn;
   onSearchComplete?: () => void;
 };
 
-export function SearchForm({ search, onSearchComplete }: SearchFormProps) {
+export function SearchForm({
+  search,
+  anywhereSearch,
+  onSearchComplete,
+}: SearchFormProps) {
   const {
     query,
     isLoading,
@@ -25,6 +33,18 @@ export function SearchForm({ search, onSearchComplete }: SearchFormProps) {
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     try {
+      if (!query.destination.trim()) {
+        await anywhereSearch.search(
+          query.origin,
+          getCityNameForIataCode(query.origin),
+          query.departureDate,
+          query.passengers,
+        );
+        onSearchComplete?.();
+        return;
+      }
+
+      anywhereSearch.reset();
       await submitSearch();
       onSearchComplete?.();
     } catch {
@@ -34,35 +54,25 @@ export function SearchForm({ search, onSearchComplete }: SearchFormProps) {
 
   return (
     <form
-      className="grid gap-4 rounded-lg border border-white/20 bg-white/10 p-5 shadow-xl shadow-purple-950/30 backdrop-blur-md md:grid-cols-6"
+      className="relative z-50 grid gap-4 rounded-lg border border-white/20 bg-white/10 p-5 shadow-xl shadow-purple-950/30 backdrop-blur-md md:grid-cols-6"
       onSubmit={handleSubmit}
     >
-      <label className="flex flex-col gap-2 md:col-span-1" htmlFor="origin">
-        <span className="text-sm font-semibold text-purple-100">From</span>
-        <input
-          id="origin"
-          className="h-11 rounded-md border border-white/20 bg-purple-950/40 px-3 text-sm uppercase text-white outline-none transition placeholder:text-purple-300 focus:border-violet-300 focus:ring-2 focus:ring-violet-400/30"
-          placeholder="VNO"
-          value={query.origin}
-          required
-          onChange={(event) => setOrigin(event.target.value)}
-        />
-      </label>
+      <AirportInput
+        id="origin"
+        label="From"
+        placeholder="City or airport"
+        required
+        value={query.origin}
+        onChange={setOrigin}
+      />
 
-      <label
-        className="flex flex-col gap-2 md:col-span-1"
-        htmlFor="destination"
-      >
-        <span className="text-sm font-semibold text-purple-100">To</span>
-        <input
-          id="destination"
-          className="h-11 rounded-md border border-white/20 bg-purple-950/40 px-3 text-sm uppercase text-white outline-none transition placeholder:text-purple-300 focus:border-violet-300 focus:ring-2 focus:ring-violet-400/30"
-          placeholder="LHR"
-          value={query.destination}
-          required
-          onChange={(event) => setDestination(event.target.value)}
-        />
-      </label>
+      <AirportInput
+        id="destination"
+        label="To"
+        placeholder="City or airport"
+        value={query.destination}
+        onChange={setDestination}
+      />
 
       <SearchDateInput
         id="departure-date"
@@ -90,9 +100,13 @@ export function SearchForm({ search, onSearchComplete }: SearchFormProps) {
         <button
           type="submit"
           className="h-11 rounded-md bg-gradient-to-r from-violet-500 to-fuchsia-500 px-4 text-sm font-semibold text-white transition hover:brightness-110 hover:shadow-lg hover:shadow-violet-500/30 disabled:cursor-not-allowed disabled:opacity-50"
-          disabled={isLoading}
+          disabled={isLoading || anywhereSearch.isLoading}
         >
-          {isLoading ? "Searching..." : "Search"}
+          {anywhereSearch.isLoading
+            ? "Finding cheapest..."
+            : isLoading
+              ? "Searching..."
+              : "Search"}
         </button>
       </div>
     </form>

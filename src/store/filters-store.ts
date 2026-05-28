@@ -8,21 +8,25 @@ export type FiltersStoreState = {
   toggleAirline: (airline: string) => void;
   toggleStops: (stops: number) => void;
   setMaxDurationMinutes: (maxDurationMinutes: number | null) => void;
+  setSortBy: (sortBy: FlightFilters["sortBy"]) => void;
   resetFilters: () => void;
 };
 
-const defaultFilters: FlightFilters = {
-  priceRange: {
-    min: 0,
-    max: 0,
-  },
-  airlines: [],
-  stops: [],
-  maxDurationMinutes: null,
-};
+function createDefaultFilters(): FlightFilters {
+  return {
+    priceRange: {
+      min: 0,
+      max: 0,
+    },
+    airlines: [],
+    stops: [],
+    maxDurationMinutes: null,
+    sortBy: "price",
+  };
+}
 
 export const useFiltersStore = create<FiltersStoreState>((set) => ({
-  filters: defaultFilters,
+  filters: createDefaultFilters(),
   setPriceRange: (priceRange) =>
     set((state) => ({
       filters: {
@@ -63,7 +67,15 @@ export const useFiltersStore = create<FiltersStoreState>((set) => ({
         maxDurationMinutes,
       },
     })),
-  resetFilters: () => ({
-    filters: defaultFilters,
-  }),
+  setSortBy: (sortBy) =>
+    set((state) => ({
+      filters: {
+        ...state.filters,
+        sortBy,
+      },
+    })),
+  resetFilters: () =>
+    set({
+      filters: createDefaultFilters(),
+    }),
 }));

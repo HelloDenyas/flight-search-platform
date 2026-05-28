@@ -5,7 +5,7 @@ export function filterFlights(
   flights: Flight[],
   filters: FlightFilters,
 ): Flight[] {
-  return flights.filter((flight) => {
+  const filteredFlights = flights.filter((flight) => {
     // The default price range { min: 0, max: 0 } means no price filter.
     const matchesPrice =
       filters.priceRange.max <= 0 ||
@@ -26,5 +26,20 @@ export function filterFlights(
     return (
       matchesPrice && matchesAirline && matchesStops && matchesDuration
     );
+  });
+
+  return [...filteredFlights].sort((firstFlight, secondFlight) => {
+    if (filters.sortBy === "duration") {
+      return firstFlight.durationMinutes - secondFlight.durationMinutes;
+    }
+
+    if (filters.sortBy === "departure") {
+      return (
+        new Date(firstFlight.departureTime).getTime() -
+        new Date(secondFlight.departureTime).getTime()
+      );
+    }
+
+    return firstFlight.price - secondFlight.price;
   });
 }

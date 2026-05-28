@@ -1,4 +1,5 @@
 import type { Flight } from "@/types";
+import { getCityNameForIataCode } from "@/lib/popular-destinations";
 
 export type FlightCardProps = {
   flight: Flight;
@@ -53,9 +54,11 @@ export function FlightCard({
 }: FlightCardProps) {
   const departureTime = timeFormatter.format(new Date(flight.departureTime));
   const arrivalTime = timeFormatter.format(new Date(flight.arrivalTime));
+  const originCityName = getCityNameForIataCode(flight.origin);
+  const destinationCityName = getCityNameForIataCode(flight.destination);
 
   return (
-    <article className="grid gap-4 rounded-lg border border-white/25 bg-white/10 p-5 shadow-xl shadow-purple-950/40 backdrop-blur-md transition hover:border-violet-300/60 hover:shadow-violet-500/25 sm:grid-cols-[1fr_auto]">
+    <article className="grid gap-4 rounded-lg border border-white/25 bg-white/10 p-5 shadow-xl shadow-purple-950/40 backdrop-blur-md transition hover:border-violet-300/60 hover:bg-white/15 hover:shadow-violet-500/25 sm:grid-cols-[1fr_auto]">
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <h3 className="text-lg font-semibold text-violet-200">
@@ -67,11 +70,14 @@ export function FlightCard({
         </div>
 
         <div className="grid gap-3 sm:grid-cols-[auto_1fr_auto] sm:items-center">
-          <div>
+          <div className="min-w-32">
             <p className="text-2xl font-semibold text-white">
               {departureTime}
             </p>
-            <p className="text-sm font-semibold uppercase tracking-wide text-purple-300">
+            <p className="text-base font-semibold text-white">
+              {originCityName}
+            </p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-purple-300">
               {flight.origin}
             </p>
           </div>
@@ -84,11 +90,14 @@ export function FlightCard({
             </div>
           </div>
 
-          <div className="sm:text-right">
+          <div className="min-w-32 sm:text-right">
             <p className="text-2xl font-semibold text-white">
               {arrivalTime}
             </p>
-            <p className="text-sm font-semibold uppercase tracking-wide text-purple-300">
+            <p className="text-base font-semibold text-white">
+              {destinationCityName}
+            </p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-purple-300">
               {flight.destination}
             </p>
           </div>
@@ -99,19 +108,27 @@ export function FlightCard({
         <p className="text-3xl font-bold text-white">
           {formatPrice(flight.price, flight.currency)}
         </p>
-        {onToggleSaved ? (
+        <div className="flex flex-wrap justify-end gap-2 sm:w-28 sm:flex-col">
           <button
             type="button"
-            className={`h-10 rounded-md px-4 text-sm font-semibold transition hover:shadow-lg hover:shadow-violet-500/30 ${
-              isSaved
-                ? "border border-violet-300/40 bg-violet-300/15 text-violet-100 hover:bg-violet-300/25"
-                : "bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white hover:brightness-110"
-            }`}
-            onClick={() => onToggleSaved(flight)}
+            className="h-10 rounded-md bg-gradient-to-r from-violet-500 to-fuchsia-500 px-4 text-sm font-bold text-white transition hover:brightness-110 hover:shadow-lg hover:shadow-violet-500/30"
           >
-            {isSaved ? "Saved" : "Save"}
+            Select
           </button>
-        ) : null}
+          {onToggleSaved ? (
+            <button
+              type="button"
+              className={`h-10 rounded-md px-4 text-sm font-semibold transition hover:shadow-lg hover:shadow-violet-500/30 ${
+                isSaved
+                  ? "border border-violet-300/40 bg-violet-300/15 text-violet-100 hover:bg-violet-300/25"
+                  : "border border-violet-300/40 bg-white/10 text-violet-100 hover:bg-white/15"
+              }`}
+              onClick={() => onToggleSaved(flight)}
+            >
+              {isSaved ? "Saved" : "Save"}
+            </button>
+          ) : null}
+        </div>
       </div>
     </article>
   );

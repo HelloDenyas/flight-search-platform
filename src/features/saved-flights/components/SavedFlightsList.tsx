@@ -1,7 +1,7 @@
 "use client";
 
 import { useUser } from "@clerk/nextjs";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 import { FlightCard } from "@/features/flights/components/FlightCard";
 import { useSavedFlightsStore } from "@/store/saved-flights-store";
@@ -15,8 +15,8 @@ export function SavedFlightsList({
   title = "Saved flights",
 }: SavedFlightsListProps) {
   const { isLoaded, user } = useUser();
+  const lastSyncedUserIdRef = useRef<string | null>(null);
   const savedFlights = useSavedFlightsStore((state) => state.savedFlights);
-  const userId = useSavedFlightsStore((state) => state.userId);
   const clearSavedFlights = useSavedFlightsStore(
     (state) => state.clearSavedFlights,
   );
@@ -33,24 +33,28 @@ export function SavedFlightsList({
 
     const nextUserId = user?.id ?? null;
 
+    if (lastSyncedUserIdRef.current === nextUserId) {
+      return;
+    }
+
+    lastSyncedUserIdRef.current = nextUserId;
+
     if (!nextUserId) {
       clearSavedFlights();
       return;
     }
 
-    if (userId !== nextUserId) {
-      clearSavedFlights();
-    }
-
+    clearSavedFlights();
     setUserId(nextUserId);
-    void fetchSavedFlights(nextUserId);
+    void fetchSavedFlights(nextUserId).catch((error: unknown) => {
+      console.error("[saved-flights list] Fetch failed", error);
+    });
   }, [
     clearSavedFlights,
     fetchSavedFlights,
     isLoaded,
     setUserId,
     user?.id,
-    userId,
   ]);
 
   const handleToggleSaved = (flight: Flight) => {

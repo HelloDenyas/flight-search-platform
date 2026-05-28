@@ -2,7 +2,17 @@ import { createServerSupabaseClient } from "@/lib/supabase";
 import type { Flight } from "@/types";
 
 type SavedFlightRow = {
-  flight_data: Flight;
+  flight_id: string;
+  airline: string;
+  flight_number: string;
+  origin: string;
+  destination: string;
+  departure_time: string;
+  arrival_time: string;
+  duration_minutes: number;
+  stops: number;
+  price: number | string;
+  currency: string;
 };
 
 type SaveFlightRequestBody = Flight & {
@@ -40,6 +50,22 @@ function getErrorMessage(error: unknown, fallback: string) {
   return error instanceof Error ? error.message : fallback;
 }
 
+function mapSavedFlightRowToFlight(row: SavedFlightRow): Flight {
+  return {
+    id: row.flight_id,
+    airline: row.airline,
+    flightNumber: row.flight_number,
+    origin: row.origin,
+    destination: row.destination,
+    departureTime: row.departure_time,
+    arrivalTime: row.arrival_time,
+    durationMinutes: row.duration_minutes,
+    stops: row.stops,
+    price: Number(row.price),
+    currency: row.currency,
+  };
+}
+
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const userId = searchParams.get("userId")?.trim();
@@ -52,11 +78,15 @@ export async function GET(request: Request) {
     const supabase = createServerSupabaseClient();
     const { data, error } = await supabase
       .from("saved_flights")
-      .select("flight_data")
+      .select(
+        "flight_id, airline, flight_number, origin, destination, departure_time, arrival_time, duration_minutes, stops, price, currency",
+      )
       .eq("user_id", userId)
       .order("created_at", { ascending: false });
 
     if (error) {
+      console.error("[saved-flights GET] Supabase error", error);
+
       return Response.json(
         { error: "Unable to fetch saved flights." },
         { status: 500 },
@@ -64,7 +94,7 @@ export async function GET(request: Request) {
     }
 
     return Response.json(
-      ((data ?? []) as SavedFlightRow[]).map((row) => row.flight_data),
+      ((data ?? []) as SavedFlightRow[]).map(mapSavedFlightRowToFlight),
     );
   } catch (error) {
     return Response.json(
@@ -77,8 +107,6 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as SaveFlightRequestBody;
-    console.log("[saved-flights POST] incoming body", body);
-
     const { userId, ...flight } = body;
 
     if (!userId?.trim()) {
@@ -92,18 +120,49 @@ export async function POST(request: Request) {
       );
     }
 
+    const trimmedUserId = userId.trim();
     const supabase = createServerSupabaseClient();
-    const { data, error, status, statusText } = await supabase.from("saved_flights").upsert(
-      {
-        user_id: userId.trim(),
+    const { data: existingSavedFlight, error: existingError } = await supabase
+      .from("saved_flights")
+      .select("id")
+      .eq("user_id", trimmedUserId)
+      .eq("flight_id", flight.id)
+      .maybeSingle();
+
+    if (existingError) {
+      console.error("[saved-flights POST] Supabase duplicate check error", {
+        error: existingError,
+      });
+
+      return Response.json(
+        { error: "Unable to save flight." },
+        { status: 500 },
+      );
+    }
+
+    if (existingSavedFlight) {
+      return Response.json({ saved: true, duplicate: true }, { status: 200 });
+    }
+
+    const { data, error, status, statusText } = await supabase
+      .from("saved_flights")
+      .insert({
+        user_id: trimmedUserId,
         flight_id: flight.id,
-        flight_data: flight,
-      },
-      {
-        onConflict: "user_id,flight_id",
-        ignoreDuplicates: true,
-      },
-    );
+        airline: flight.airline,
+        flight_number: flight.flightNumber,
+        origin: flight.origin,
+        destination: flight.destination,
+        departure_time: flight.departureTime,
+        arrival_time: flight.arrivalTime,
+        duration_minutes: flight.durationMinutes,
+        stops: flight.stops,
+        price: flight.price,
+        currency: flight.currency,
+      })
+      .select("id")
+      .single();
+
     console.log("[saved-flights POST] Supabase response", {
       data,
       error,
@@ -112,6 +171,8 @@ export async function POST(request: Request) {
     });
 
     if (error) {
+      console.error("[saved-flights POST] Supabase insert error", error);
+
       return Response.json(
         { error: "Unable to save flight." },
         { status: 500 },
