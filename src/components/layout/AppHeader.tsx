@@ -31,6 +31,18 @@ export function AppHeader() {
             >
               Saved
             </Link>
+            <Link
+              href="/assistant"
+              className="rounded-md border border-purple-300/30 bg-white/5 px-4 py-2 text-sm font-semibold text-purple-100 transition hover:border-violet-300/60 hover:bg-white/10 hover:text-white hover:shadow-lg hover:shadow-violet-500/20"
+            >
+              Assistant
+            </Link>
+            <Link
+              href="/settings"
+              className="rounded-md border border-purple-300/30 bg-white/5 px-4 py-2 text-sm font-semibold text-purple-100 transition hover:border-violet-300/60 hover:bg-white/10 hover:text-white hover:shadow-lg hover:shadow-violet-500/20"
+            >
+              Settings
+            </Link>
           </nav>
 
           <Show when="signed-in">

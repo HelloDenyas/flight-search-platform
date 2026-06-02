@@ -1,4 +1,5 @@
 import { AppHeader } from "@/components/layout/AppHeader";
+import { BookingPanel } from "@/features/booking/components/BookingPanel";
 import { SavedFlightsList } from "@/features/saved-flights/components/SavedFlightsList";
 
 export default function SavedPage() {
@@ -9,6 +10,7 @@ export default function SavedPage() {
 
         <SavedFlightsList />
       </div>
+      <BookingPanel />
     </main>
   );
 }

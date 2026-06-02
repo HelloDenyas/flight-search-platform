@@ -1,9 +1,11 @@
 import type { Flight } from "@/types";
 import { getCityNameForIataCode } from "@/lib/popular-destinations";
+import { useBookingStore } from "@/store/booking-store";
 
 export type FlightCardProps = {
   flight: Flight;
   isSaved?: boolean;
+  savedActionLabel?: string;
   onToggleSaved?: (flight: Flight) => void;
 };
 
@@ -50,12 +52,14 @@ function formatPrice(price: number, currency: string) {
 export function FlightCard({
   flight,
   isSaved = false,
+  savedActionLabel = "Saved",
   onToggleSaved,
 }: FlightCardProps) {
   const departureTime = timeFormatter.format(new Date(flight.departureTime));
   const arrivalTime = timeFormatter.format(new Date(flight.arrivalTime));
   const originCityName = getCityNameForIataCode(flight.origin);
   const destinationCityName = getCityNameForIataCode(flight.destination);
+  const openBooking = useBookingStore((state) => state.openBooking);
 
   return (
     <article className="grid gap-4 rounded-lg border border-white/25 bg-white/10 p-5 shadow-xl shadow-purple-950/40 backdrop-blur-md transition hover:border-violet-300/60 hover:bg-white/15 hover:shadow-violet-500/25 sm:grid-cols-[1fr_auto]">
@@ -112,6 +116,7 @@ export function FlightCard({
           <button
             type="button"
             className="h-10 rounded-md bg-gradient-to-r from-violet-500 to-fuchsia-500 px-4 text-sm font-bold text-white transition hover:brightness-110 hover:shadow-lg hover:shadow-violet-500/30"
+            onClick={() => openBooking(flight)}
           >
             Select
           </button>
@@ -125,7 +130,7 @@ export function FlightCard({
               }`}
               onClick={() => onToggleSaved(flight)}
             >
-              {isSaved ? "Saved" : "Save"}
+              {isSaved ? savedActionLabel : "Save"}
             </button>
           ) : null}
         </div>

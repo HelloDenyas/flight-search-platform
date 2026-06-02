@@ -66,14 +66,13 @@ export function AirportInput({
     setDisplayValue(nextValue);
     setQuery(nextValue);
 
-    if (value) {
-      onChange("");
-    }
-
     if (!nextValue.trim()) {
       onChange("");
       clear();
+      return;
     }
+
+    onChange(nextValue);
   };
 
   const handleInputClick = () => {

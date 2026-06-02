@@ -20,3 +20,96 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+body.theme-sunrise {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(251, 146, 60, 0.3), transparent 32rem),
+    linear-gradient(135deg, #fff7ed 0%, #fdba74 48%, #7c2d12 100%);
+}
+
+body.theme-sunrise .text-purple-100,
+body.theme-sunrise .text-purple-200,
+body.theme-sunrise .text-purple-300,
+body.theme-sunrise .text-violet-100,
+body.theme-sunrise .text-violet-200,
+body.theme-sunrise .text-fuchsia-200 {
+  color: #fff7ed;
+}
+
+body.theme-sunrise .text-white {
+  color: #fffaf0;
+}
+
+body.theme-sunrise .bg-purple-950\/60,
+body.theme-sunrise .bg-purple-950\/40 {
+  background-color: rgba(92, 36, 15, 0.72);
+}
+
+body.theme-sunrise .bg-white\/15 {
+  background-color: rgba(92, 36, 15, 0.46);
+}
+
+body.theme-sunrise .bg-white\/10 {
+  background-color: rgba(92, 36, 15, 0.34);
+}
+
+body.theme-sunrise .bg-white\/5 {
+  background-color: rgba(92, 36, 15, 0.26);
+}
+
+body.theme-sunrise .bg-violet-300\/15,
+body.theme-sunrise .bg-violet-400\/15 {
+  background-color: rgba(251, 146, 60, 0.35);
+}
+
+body.theme-sunrise .border-white\/10,
+body.theme-sunrise .border-white\/15,
+body.theme-sunrise .border-white\/20,
+body.theme-sunrise .border-white\/25 {
+  border-color: rgba(255, 247, 237, 0.52);
+}
+
+body.theme-sunrise .border-purple-300\/30,
+body.theme-sunrise .border-violet-300\/30,
+body.theme-sunrise .border-violet-300\/40,
+body.theme-sunrise .border-violet-200\/30,
+body.theme-sunrise .border-violet-200\/50 {
+  border-color: rgba(255, 247, 237, 0.62);
+}
+
+body.theme-sunrise .accent-violet-400 {
+  accent-color: #f97316;
+}
+
+body.theme-sunrise .from-violet-500 {
+  --tw-gradient-from: #f97316 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgba(249, 115, 22, 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+body.theme-sunrise .to-fuchsia-500 {
+  --tw-gradient-to: #f59e0b var(--tw-gradient-to-position);
+}
+
+body.theme-sunrise .shadow-purple-950\/30,
+body.theme-sunrise .shadow-purple-950\/40 {
+  --tw-shadow-color: rgba(67, 20, 7, 0.55);
+}
+
+body.theme-sunrise input,
+body.theme-sunrise select {
+  color: #fffaf0;
+}
+
+body.theme-sunrise input::placeholder {
+  color: #fed7aa;
+}
+
+body.theme-sunrise label,
+body.theme-sunrise legend {
+  color: #fff7ed;
+}
+
+body.theme-sunrise button {
+  color: #fffaf0;
+}

@@ -8,6 +8,50 @@ import { SearchDateInput } from "@/features/search/components/SearchDateInput";
 import type { UseAnywhereSearchReturn } from "@/features/search/hooks/useAnywhereSearch";
 import type { UseSearchReturn } from "@/features/search/hooks/useSearch";
 import { getCityNameForIataCode } from "@/lib/popular-destinations";
+import type { PlaceSuggestion } from "@/app/api/places/route";
+
+type ResolvedAirportInput = {
+  iataCode: string;
+  cityName: string;
+};
+
+async function resolveAirportInput(input: string): Promise<ResolvedAirportInput> {
+  const trimmedInput = input.trim();
+  const uppercaseInput = trimmedInput.toUpperCase();
+
+  if (/^[A-Z]{3}$/.test(uppercaseInput)) {
+    return {
+      iataCode: uppercaseInput,
+      cityName: getCityNameForIataCode(uppercaseInput),
+    };
+  }
+
+  const response = await fetch(
+    `/api/places?query=${encodeURIComponent(trimmedInput)}`,
+  );
+
+  if (!response.ok) {
+    return {
+      iataCode: uppercaseInput,
+      cityName: getCityNameForIataCode(uppercaseInput),
+    };
+  }
+
+  const places = (await response.json()) as PlaceSuggestion[];
+  const firstPlace = places[0];
+
+  if (!firstPlace) {
+    return {
+      iataCode: uppercaseInput,
+      cityName: getCityNameForIataCode(uppercaseInput),
+    };
+  }
+
+  return {
+    iataCode: firstPlace.iataCode,
+    cityName: firstPlace.cityName ?? firstPlace.name,
+  };
+}
 
 export type SearchFormProps = {
   search: UseSearchReturn;
@@ -33,19 +77,29 @@ export function SearchForm({
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     try {
+      const origin = await resolveAirportInput(query.origin);
+
       if (!query.destination.trim()) {
         await anywhereSearch.search(
-          query.origin,
-          getCityNameForIataCode(query.origin),
+          origin.iataCode,
+          origin.cityName,
           query.departureDate,
           query.passengers,
         );
+        setOrigin(origin.iataCode);
         onSearchComplete?.();
         return;
       }
 
+      const destination = await resolveAirportInput(query.destination);
       anywhereSearch.reset();
-      await submitSearch();
+      await submitSearch({
+        ...query,
+        origin: origin.iataCode,
+        destination: destination.iataCode,
+      });
+      setOrigin(origin.iataCode);
+      setDestination(destination.iataCode);
       onSearchComplete?.();
     } catch {
       return;

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { searchFlights } from "@/services/flights/flight-service";
 import { useFiltersStore } from "@/store/filters-store";
 import { useSearchStore } from "@/store/search-store";
+import type { FlightSearchQuery } from "@/features/search/types";
 import type { Flight } from "@/types";
 
 export function useSearch() {
@@ -21,14 +22,14 @@ export function useSearch() {
   const [error, setError] = useState<string | null>(null);
   const [hasSearched, setHasSearched] = useState(false);
 
-  const search = async () => {
+  const search = async (searchQuery: FlightSearchQuery = query) => {
     setIsLoading(true);
     setError(null);
     setHasSearched(true);
     resetFilters();
 
     try {
-      const flights = await searchFlights(query);
+      const flights = await searchFlights(searchQuery);
       setResults(flights);
     } catch (searchError) {
       setError("Unable to search flights. Please try again.");

@@ -1,6 +1,7 @@
 "use client";
 
 import { AppHeader } from "@/components/layout/AppHeader";
+import { BookingPanel } from "@/features/booking/components/BookingPanel";
 import { FlightResults } from "@/features/flights/components/FlightResults";
 import { FilterPanel } from "@/features/filters/components/FilterPanel";
 import { useFilteredFlights } from "@/features/filters/hooks/useFilteredFlights";
@@ -41,6 +42,7 @@ export default function Home() {
           anywhereOriginCityName={anywhereSearch.originCityName}
         />
       </div>
+      <BookingPanel />
     </main>
   );
 }
