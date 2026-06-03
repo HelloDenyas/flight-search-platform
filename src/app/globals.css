@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --background: #2e1065;
+  --foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  --theme-primary-from: #8b5cf6;
+  --theme-primary-to: #d946ef;
+  --range-track-muted: rgba(255, 255, 255, 0.18);
+  --range-track-from: #a855f7;
+  --range-track-to: #d946ef;
+  --range-thumb: #d946ef;
+  --range-thumb-shadow: rgba(217, 70, 239, 0.75);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(168, 85, 247, 0.22), transparent 32rem),
+    linear-gradient(135deg, #2e1065 0%, #581c87 52%, #1e1b4b 100%);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body.theme-sunrise {
+  --theme-primary-from: #9a3412;
+  --theme-primary-to: #ea580c;
+  --range-track-muted: rgba(255, 247, 237, 0.34);
+  --range-track-from: #f97316;
+  --range-track-to: #fed7aa;
+  --range-thumb: #f97316;
+  --range-thumb-shadow: rgba(154, 52, 18, 0.8);
+  background:
+    radial-gradient(circle at 20% 15%, rgba(251, 146, 60, 0.3), transparent 32rem),
+    linear-gradient(135deg, #fff7ed 0%, #fdba74 48%, #7c2d12 100%);
+}
+
+body.theme-sunrise .text-purple-100,
+body.theme-sunrise .text-purple-200,
+body.theme-sunrise .text-purple-300,
+body.theme-sunrise .text-violet-100,
+body.theme-sunrise .text-violet-200,
+body.theme-sunrise .text-fuchsia-200 {
+  color: #fff7ed;
+}
+
+body.theme-sunrise .text-white {
+  color: #fffaf0;
+}
+
+body.theme-sunrise .bg-purple-950\/60 {
+  background-color: rgba(92, 36, 15, 0.72);
+}
+
+body.theme-sunrise .bg-purple-950\/40 {
+  background-color: rgba(92, 36, 15, 0.58);
+}
+
+body.theme-sunrise .bg-purple-950\/25 {
+  background-color: rgba(92, 36, 15, 0.36);
+}
+
+body.theme-sunrise .bg-white\/15 {
+  background-color: rgba(92, 36, 15, 0.42);
+}
+
+body.theme-sunrise .bg-white\/10 {
+  background-color: rgba(92, 36, 15, 0.26);
+}
+
+body.theme-sunrise .bg-white\/5 {
+  background-color: rgba(92, 36, 15, 0.18);
+}
+
+body.theme-sunrise .bg-violet-300\/15,
+body.theme-sunrise .bg-violet-400\/15 {
+  background-color: rgba(251, 146, 60, 0.35);
+}
+
+body.theme-sunrise .border-white\/10,
+body.theme-sunrise .border-white\/15,
+body.theme-sunrise .border-white\/20,
+body.theme-sunrise .border-white\/25 {
+  border-color: rgba(255, 247, 237, 0.52);
+}
+
+body.theme-sunrise .border-purple-300\/30,
+body.theme-sunrise .border-violet-300\/30,
+body.theme-sunrise .border-violet-300\/40,
+body.theme-sunrise .border-violet-200\/30,
+body.theme-sunrise .border-violet-200\/50 {
+  border-color: rgba(255, 247, 237, 0.62);
+}
+
+body.theme-sunrise .accent-violet-400 {
+  accent-color: #f97316;
+}
+
+body.theme-sunrise .from-violet-500 {
+  --tw-gradient-from: var(--theme-primary-from) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgba(154, 52, 18, 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+body.theme-sunrise .to-fuchsia-500 {
+  --tw-gradient-to: var(--theme-primary-to) var(--tw-gradient-to-position);
+}
+
+body.theme-sunrise .shadow-purple-950\/30,
+body.theme-sunrise .shadow-purple-950\/40 {
+  --tw-shadow-color: rgba(67, 20, 7, 0.55);
+}
+
+body.theme-sunrise input,
+body.theme-sunrise select,
+body.theme-sunrise textarea {
+  color: #fffaf0;
+}
+
+body.theme-sunrise input::placeholder,
+body.theme-sunrise textarea::placeholder,
+body.theme-sunrise .placeholder\:text-purple-300::placeholder {
+  color: #ffedd5;
+}
+
+body.theme-sunrise label,
+body.theme-sunrise legend {
+  color: #fff7ed;
+}
+
+body.theme-sunrise button {
+  color: #fffaf0;
+}
