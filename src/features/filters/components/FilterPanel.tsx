@@ -55,7 +55,7 @@ export function FilterPanel({ disabled = false }: FilterPanelProps) {
   );
   const priceMinPercent = (priceMin / priceSliderMax) * 100;
   const priceMaxPercent = (priceMax / priceSliderMax) * 100;
-  const priceTrackBackground = `linear-gradient(to right, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.18) ${priceMinPercent}%, #a855f7 ${priceMinPercent}%, #d946ef ${priceMaxPercent}%, rgba(255,255,255,0.18) ${priceMaxPercent}%, rgba(255,255,255,0.18) 100%)`;
+  const priceTrackBackground = `linear-gradient(to right, var(--range-track-muted) 0%, var(--range-track-muted) ${priceMinPercent}%, var(--range-track-from) ${priceMinPercent}%, var(--range-track-to) ${priceMaxPercent}%, var(--range-track-muted) ${priceMaxPercent}%, var(--range-track-muted) 100%)`;
 
   return (
     <aside className="rounded-lg border border-white/25 bg-white/15 p-5 shadow-xl shadow-purple-950/40 backdrop-blur-md">
@@ -81,7 +81,7 @@ export function FilterPanel({ disabled = false }: FilterPanelProps) {
           <legend className="px-1 text-sm font-bold text-white">
             Price
           </legend>
-          <div className="rounded-md border border-violet-300/20 bg-purple-950/35 p-3">
+          <div className="rounded-md border border-white/20 bg-white/10 p-3 backdrop-blur-md">
             <div className="mb-3 flex items-center justify-between text-xs font-semibold text-purple-100">
               <span>From {priceMin} EUR</span>
               <span>To {priceMax} EUR</span>
@@ -93,7 +93,7 @@ export function FilterPanel({ disabled = false }: FilterPanelProps) {
               />
               <input
                 aria-label="Minimum price"
-                className="pointer-events-none absolute left-0 top-1/2 h-2 w-full -translate-y-1/2 appearance-none bg-transparent outline-none [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-fuchsia-500 [&::-moz-range-thumb]:shadow-[0_0_16px_rgba(217,70,239,0.75)] [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-fuchsia-500 [&::-webkit-slider-thumb]:shadow-[0_0_16px_rgba(217,70,239,0.75)]"
+                className="pointer-events-none absolute left-0 top-1/2 h-2 w-full -translate-y-1/2 appearance-none bg-transparent outline-none [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-[var(--range-thumb)] [&::-moz-range-thumb]:shadow-[0_0_16px_var(--range-thumb-shadow)] [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-[var(--range-thumb)] [&::-webkit-slider-thumb]:shadow-[0_0_16px_var(--range-thumb-shadow)]"
                 max={priceSliderMax}
                 min="0"
                 step={priceSliderStep}
@@ -113,7 +113,7 @@ export function FilterPanel({ disabled = false }: FilterPanelProps) {
               />
               <input
                 aria-label="Maximum price"
-                className="pointer-events-none absolute left-0 top-1/2 h-2 w-full -translate-y-1/2 appearance-none bg-transparent outline-none [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:h-6 [&::-moz-range-thumb]:w-6 [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-fuchsia-500 [&::-moz-range-thumb]:shadow-[0_0_18px_rgba(168,85,247,0.9)] [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-fuchsia-500 [&::-webkit-slider-thumb]:shadow-[0_0_18px_rgba(168,85,247,0.9)]"
+                className="pointer-events-none absolute left-0 top-1/2 h-2 w-full -translate-y-1/2 appearance-none bg-transparent outline-none [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:h-6 [&::-moz-range-thumb]:w-6 [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-[var(--range-thumb)] [&::-moz-range-thumb]:shadow-[0_0_18px_var(--range-thumb-shadow)] [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-[var(--range-thumb)] [&::-webkit-slider-thumb]:shadow-[0_0_18px_var(--range-thumb-shadow)]"
                 max={priceSliderMax}
                 min="0"
                 step={priceSliderStep}

@@ -58,7 +58,7 @@ export function ChatPanel() {
 
       <form className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto]" onSubmit={handleSubmit}>
         <textarea
-          className="min-h-24 rounded-lg border border-white/20 bg-purple-950/40 px-4 py-3 text-sm font-medium text-white outline-none transition placeholder:text-purple-300 focus:border-violet-300 focus:ring-2 focus:ring-violet-400/30"
+          className="min-h-24 rounded-lg border border-white/20 bg-white/10 px-4 py-3 text-sm font-medium text-white shadow-inner shadow-purple-950/30 outline-none backdrop-blur-md transition placeholder:text-purple-300 focus:border-violet-300 focus:ring-2 focus:ring-violet-400/30"
           placeholder="Ask about VNO to London, baggage rules, best departure times..."
           value={input}
           onChange={(event) => setInput(event.target.value)}

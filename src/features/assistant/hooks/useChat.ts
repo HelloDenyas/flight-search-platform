@@ -48,7 +48,12 @@ export function useChat() {
       });
 
       if (!response.ok) {
-        throw new Error("Assistant request failed.");
+        const data = (await response.json().catch(() => null)) as
+          | { error?: string }
+          | null;
+
+        setError(data?.error ?? "Assistant request failed.");
+        return;
       }
 
       const data = (await response.json()) as { message: string };
@@ -56,8 +61,7 @@ export function useChat() {
         ...currentMessages,
         createMessage("assistant", data.message),
       ]);
-    } catch (sendError) {
-      console.error("[assistant chat] Send failed", sendError);
+    } catch {
       setError("Assistant is unavailable right now. Try again soon.");
     } finally {
       setIsLoading(false);

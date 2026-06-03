@@ -3,6 +3,12 @@ import type { AssistantApiMessage } from "@/features/assistant/types";
 const systemPrompt =
   "You are a helpful flight search and travel assistant. Help users with routes, airports, flight timing, pricing, baggage, and travel preparation. Be concise and practical. If asked about live flight availability or prices, explain that the user should use the search feature in the app for real-time results.";
 
+const geminiModels = [
+  "gemini-flash-latest",
+  "gemini-flash-lite-latest",
+  "gemini-2.5-flash",
+];
+
 type AssistantRequestBody = {
   messages?: AssistantApiMessage[];
 };
@@ -15,6 +21,9 @@ type GeminiResponse = {
       }>;
     };
   }>;
+  error?: {
+    message?: string;
+  };
 };
 
 function toGeminiRole(role: AssistantApiMessage["role"]) {
@@ -35,44 +44,56 @@ export async function POST(request: Request) {
     const body = (await request.json()) as AssistantRequestBody;
     const messages = body.messages ?? [];
 
-    const geminiResponse = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          system_instruction: {
-            parts: [{ text: systemPrompt }],
-          },
-          contents: messages.map((message) => ({
-            role: toGeminiRole(message.role),
-            parts: [{ text: message.content }],
-          })),
-        }),
+    const requestBody = JSON.stringify({
+      system_instruction: {
+        parts: [{ text: systemPrompt }],
       },
+      contents: messages.map((message) => ({
+        role: toGeminiRole(message.role),
+        parts: [{ text: message.content }],
+      })),
+    });
+
+    let lastError: string | undefined;
+
+    for (const model of geminiModels) {
+      const geminiResponse = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: requestBody,
+        },
+      );
+
+      const data = (await geminiResponse.json()) as GeminiResponse;
+
+      if (!geminiResponse.ok) {
+        lastError = data.error?.message ?? "Assistant request failed.";
+        console.error("[assistant route] Gemini request failed", {
+          model,
+          status: geminiResponse.status,
+          statusText: geminiResponse.statusText,
+          message: data.error?.message,
+        });
+        continue;
+      }
+
+      const message = data.candidates?.[0]?.content?.parts?.[0]?.text;
+
+      if (message) {
+        return Response.json({ message });
+      }
+
+      lastError = "Assistant returned an empty response.";
+    }
+
+    return Response.json(
+      { error: lastError ?? "Assistant request failed." },
+      { status: 500 },
     );
-
-    const data = (await geminiResponse.json()) as GeminiResponse;
-
-    if (!geminiResponse.ok) {
-      return Response.json(
-        { error: "Assistant request failed." },
-        { status: 500 },
-      );
-    }
-
-    const message = data.candidates?.[0]?.content?.parts?.[0]?.text;
-
-    if (!message) {
-      return Response.json(
-        { error: "Assistant returned an empty response." },
-        { status: 500 },
-      );
-    }
-
-    return Response.json({ message });
   } catch (error) {
     console.error("[assistant route] Request failed", error);
     return Response.json(
